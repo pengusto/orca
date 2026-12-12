@@ -55,8 +55,8 @@ export function structuredChatNamingDeps(
     },
     workerTaskTitle: runtime.workerTaskTitle,
     isWorkerChat: runtime.isWorkerChat,
-    isBotHome: (workspaceId) =>
-      getStructuredAgentSessionHost()?.deps.isBotHome?.(workspaceId) === true,
+    isBotHomeChat: (record) =>
+      getStructuredAgentSessionHost()?.deps.isBotHomeChat?.(record) === true,
     generate: async (record, firstPrompt, shouldExecute) => {
       // Unsupported execution contexts keep the seed regardless of native naming settings.
       if (record.location.wslDistro !== null) {

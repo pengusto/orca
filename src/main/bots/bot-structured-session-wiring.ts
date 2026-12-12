@@ -99,6 +99,7 @@ export function botStructuredSessionWiring(deps: {
     | 'readOnlySession'
     | 'quietTurnEnd'
     | 'isBotHome'
+    | 'isBotHomeChat'
   >
 > {
   const lookup = createBotLookupIndex(() => deps.store().getBots?.() ?? [])
@@ -319,6 +320,7 @@ export function botStructuredSessionWiring(deps: {
           : null,
     quietTurnEnd: (sessionId, outcome, usageLimited) =>
       deps.lookAround.lookTurnIsQuiet(sessionId, outcome, usageLimited === true),
-    isBotHome: (workspaceId) => lookup.byHome(workspaceId) !== null
+    isBotHome: (workspaceId) => lookup.byHome(workspaceId) !== null,
+    isBotHomeChat: (record) => botOfRecord(record)?.chatSessionId === record.sessionId
   }
 }
